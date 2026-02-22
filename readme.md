@@ -151,7 +151,7 @@ arxiv coming soon.
 
 ## 🤝 Acknowledge
 
-This inference and part training implementation builds upon [**Neuroclip**](https://github.com/yfzhang114/Thyme), while our eval codes part from Mind-Animator. SemMiner are builds upon [**Qwen2.5-VL**](https://github.com/QwenLM/Qwen2.5-VL). 
+This inference and part training implementation builds upon [**Neuroclip**](https://github.com/gongzix/NeuroClips), while our eval codes part from Mind-Animator. SemMiner are builds upon [**Qwen2.5-VL**](https://github.com/QwenLM/Qwen2.5-VL). 
 
 
 ---

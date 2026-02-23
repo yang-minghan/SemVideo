@@ -1,0 +1,26 @@
+# 1-animation
+- domain_lora_scale: 1.0
+  adapter_lora_path: "/home/yl/ssd_new/ymh/pretrain_weights/AnimateDiff/v3_sd15_adapter.ckpt"
+  dreambooth_path:   "/home/yl/ssd_new/ymh/pretrain_weights/Photolabz-Diffusion-Models/realisticVisionV60B1_v51VAE.safetensors"
+
+  inference_config: "configs/inference/inference-v3.yaml"
+  motion_module:    "/home/yl/ssd_new/ymh/pretrain_weights/AnimateDiff/v3_sd15_mm.ckpt"
+
+  #controlnet_config: "configs/inference/sparsectrl/latent_condition.yaml"
+  #controlnet_path:   "/home/yl/ssd_new/ymh/pretrain_weights/AnimateDiff/v3_sd15_sparsectrl_rgb.ckpt"
+
+  H: 256
+  W: 384
+  seed: [123,234]
+  steps: 25
+  guidance_scale: 8.5
+
+  controlnet_image_indexs: [0]
+  controlnet_images:
+    - "/home/ymh/NeuroClips-main/Animatediff/__assets__/demos/image/frame_1.jpg"
+
+  prompt:
+    - The bee, with its yellow and black striped body, moves its head and proboscis within the flower's the petals, demonstrating a slow and deliberate motion as it feeds.
+    - The bee, with its yellow and black striped body, moves its head and proboscis within the flower's the petals, demonstrating a slow and deliberate motion as it feeds.
+  n_prompt:
+    - "worst quality, low quality, letterboxed"

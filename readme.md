@@ -2,19 +2,19 @@
 <div align="center">
   <h2>SemVideo: Reconstructs What You Watch from Brain Activity via Hierarchical Semantic Guidance</h2>
 
-<!-- 
-[![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b.svg?logo=arxiv)](https://arxiv.org/pdf/2511.04460)
-[![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-yellow?logo=huggingface)](https://huggingface.co/We-Math)
+
+<!-- [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b.svg?logo=arxiv)](https://arxiv.org/pdf/2511.04460) -->
+[![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-yellow?logo=huggingface)](https://huggingface.co/datasets/YanmHa/SemVideo)
 [![License](https://img.shields.io/badge/LICENSE-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/release/python-3100/) -->
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/release/python-3100/)
 
 </div>
 
-<!-- --- -->
+---
 
 
 ## 📣 Latest News
-<!-- - **[Nov 7, 2026]**: 📄 Our paper is now available on [**arXiv**](https://arxiv.org/abs/2511.04460) and [**Hugging Face daily paper**](https://huggingface.co/papers/2511.04460). -->
+- **[Feb 22, 2026]**: We have officially open-sourced the pipeline, including code for training, inference, and evaluation. Additionally, we are releasing the CC2017-SE.
 - **[Feb 21, 2026]**: 📄 Our paper is now accepted by CVPR 2026.
 
 
@@ -53,7 +53,7 @@
 
 | Dataset | Description | Download |
 |---------|-------------|----------|
-| **CC2017-SE**    | Building upon the original dataset, we apply **SemMiner** to generate three types of semantic descriptions. | Coming soon |
+| **CC2017-SE**    | Hierarchical Semantic Guidance. |  [🤗 HuggingFace]((https://huggingface.co/datasets/YanmHa/SemVideo)) |
 
 
 </div>
@@ -67,54 +67,82 @@
 
 ## 🚀 Quick Start
 
-Code Coming Soon !
-<!-- 
+
 ### Installation
 
+We recommend using different virtual environments for SemVideo training (MAD, SAD) and the pre-trained T2V diffusion model to avoid any conflict between environment package versions.
+
+#### For SemVideo:
+
+To set up the environment for SemVideo, run:
 ```bash
-conda create -n vthinker python=3.10
-conda activate vthinker
+conda create -n SAD python=3.10
+conda activate SAD
+# Install dependencies from requirements.txt
+pip install -r requirements_SAD.txt
+# Install the project in editable mode
 pip install -e .
 ```
-
-
-### Training
-Download the perception dataset ([V-Perception-40K](https://huggingface.co/datasets/We-Math/V-Perception-40K)), SFT dataset ([V-Interaction-400K](https://huggingface.co/datasets/We-Math/V-Interaction-400K)),  RL dataset ([WeMath 2.0](https://huggingface.co/datasets/We-Math/V-Interaction-400K), [MMK12](https://huggingface.co/datasets/FanqingM/MMK12), [ThinkLite](https://huggingface.co/datasets/russwang/ThinkLite-VL-hard-11k)) to the data folder and modify the image path as needed to match your coding environment.
-
-Please ensure you have modified the model and dataset paths in the script to match your environment.
 ```bash
-# Perception Alignment
-sh scripts/perception.sh
+conda create -n MAD python=3.10
+conda activate MAD
+# Install dependencies from requirements.txt
+pip install -r requirements_MAD.txt
+# Install the project in editable mode
+pip install -e .
 ```
+#### For AnimateDiff
+For the installation instructions of AnimateDiff, please follow the official guide.
 ```bash
-# Interactive Reasoning (SFT + RL).
-sh scripts/sft.sh
-sh scripts/rl.sh
+conda create -n animatediff python=3.10
+conda activate animatediff
+cd src/recon/AnimateDiff
+pip install -r requirements.txt
+```
+### Data Preprocessing
+
+We are currently organizing the preprocessed fMRI data and the corresponding processing scripts. We will release the processed datasets and the complete data preprocessing code here shortly. Stay tuned!
+
+### Train SAD
+Generate semantic descriptions for different levels (Holi, Anchor, and Motion).
+```bash
+conda activate SAD
+cd src/train/train_cap
+
+for script in main_VIDcap.py main_IMGcap.py main_MONcap.py; do
+    python "$script"
+done
+```
+### Train MAD
+```bash
+conda activate MAD
+cd src/train/train_motion
+
+python train_BM.py
+```
+### Reconstruct anchor-frame
+
+```bash
+python src\recon\recon_capimg.py
 ```
 
-### Inference
-Environment setup for eval
+### Reconstruct blurry videos
+
 ```bash
-pip install --upgrade vllm
+python src\recon\recon_blurry.py
 ```
-Download the [VTBench](https://huggingface.co/datasets/We-Math/VTBench) to the data folder and corresponding images to the `eval/vtbench_IR`, `eval/vtbench_IGI`, `eval/vtbench_Perception` folder.
+Transform reconstructed tensors (.pt) into viewable image sequences (.jpg).
 
-Please ensure you have modified the model paths in the script to match your environment.
+See src/recon/Blurry_pt2img.ipynb for the Tensor-to-Image rendering pipeline.
+
+### Reconstruct videos
 ```bash
-# Run on VTBench
-cd eval/vtbench_IR
-sh run.sh
+conda activate animatediff
+cd src\recon\Animatediff
+python -m scripts.neuroclips
 ```
-Download the [MathVison](https://huggingface.co/datasets/We-Math/VTBench), [WeMath](https://huggingface.co/datasets/We-Math/We-Math), [VisuLogic](https://huggingface.co/datasets/VisuLogic/VisuLogic/tree/main) to the data folder and modify the image path as needed to match your coding environment.
-
-For Visulogic, you also need to download the corresponding [VisuLogic images](https://huggingface.co/datasets/VisuLogic/VisuLogic) to the `eval/visulogic` folder.
-```bash
-# Run on general benchmarks
-cd eval/mathvision
-python src/run_vthinker.py --benchmark mathvision --eval
-``` -->
-
 ---
+
 
 ## 🏆 Experiments Results
 

@@ -1,20 +1,10 @@
 
 <div align="center">
-<table align="center" style="border: none; border-collapse: collapse;">
-  <tr style="border: none;">
-    <td style="border: none; padding: 10px;">
-       <img src="assets/video-camera.png" width="80">
-    </td>
-    <td style="border: none; padding: 10px;">
-      <h2 style="border: none; margin: 0;">
-        SemVideo: Reconstructs What You Watch from Brain Activity via Hierarchical Semantic Guidance
-      </h2>
-    </td>
-  </tr>
-</table>
-</div>
+  <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+    <img src="assets/video-camera.png" width="50" style="margin-right: 15px;">
+    <h2 style="border-bottom: none; margin: 0;">SemVideo: Reconstructs What You Watch from Brain Activity via Hierarchical Semantic Guidance</h2>
+  </div>
 
-<div align="center">
 
 <!-- [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b.svg?logo=arxiv)](https://arxiv.org/pdf/2511.04460) -->
 [![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-yellow?logo=huggingface)](https://huggingface.co/datasets/YanmHa/SemVideo)

@@ -1,19 +1,17 @@
 
 <div align="center">
-<table align="center" border="0" style="border-collapse: collapse; border: none;">
+<table align="center" style="border: none; border-collapse: collapse;">
   <tr style="border: none;">
-    <td align="center" style="border: none; padding-right: 20px;">
-      <img src="assets/video-camera.png" width="90">
+    <td style="border: none; padding: 10px;">
+       <img src="assets/video-camera.png" width="80">
     </td>
-    <td style="border: none;">
-      <h2 style="border-bottom: none; margin: 0; line-height: 1.2;">
+    <td style="border: none; padding: 10px;">
+      <h2 style="border: none; margin: 0;">
         SemVideo: Reconstructs What You Watch from Brain Activity via Hierarchical Semantic Guidance
       </h2>
     </td>
   </tr>
 </table>
-
-
 </div>
 
 <div align="center">

@@ -1,7 +1,22 @@
 
 <div align="center">
-  <h2>SemVideo: Reconstructs What You Watch from Brain Activity via Hierarchical Semantic Guidance</h2>
+<table align="center" border="0" style="border-collapse: collapse; border: none;">
+  <tr style="border: none;">
+    <td align="center" style="border: none; padding-right: 20px;">
+      <img src="assets/video-camera.png" width="90">
+    </td>
+    <td style="border: none;">
+      <h2 style="border-bottom: none; margin: 0; line-height: 1.2;">
+        SemVideo: Reconstructs What You Watch from Brain Activity via Hierarchical Semantic Guidance
+      </h2>
+    </td>
+  </tr>
+</table>
 
+
+</div>
+
+<div align="center">
 
 <!-- [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b.svg?logo=arxiv)](https://arxiv.org/pdf/2511.04460) -->
 [![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-yellow?logo=huggingface)](https://huggingface.co/datasets/YanmHa/SemVideo)
@@ -44,7 +59,9 @@
 
 
 **SemVideo** is a state-of-the-art fMRI-to-video reconstruction framework that decodes dynamic visual experiences from brain activity using **Hierarchical Semantic Guidance**. Unlike previous methods that often suffer from object appearance mismatches or poor motion coherence, SemVideo aligns brain signals with multi-level semantic cues to ensure both visual and temporal fidelity.
-
+  <div align="center">
+    <img width="650"  alt="Qualitative Analysis" src="assets\pipeline.png" />
+  </div>
 
 ### 📂 Datasets
 
@@ -149,7 +166,7 @@ python -m scripts.neuroclips
 > ### Quantitative Results
 
   <div align="center">
-    <img width="650"  alt="Qualitative Analysis" src="asserts\results.png" />
+    <img width="650"  alt="Qualitative Analysis" src="assets\results.png" />
   </div>
 
 
@@ -157,7 +174,7 @@ python -m scripts.neuroclips
 > ### Qualitative Results
 
   <div align="center">
-    <img width="650"  alt="Qualitative Analysis" src="asserts\samples.png" />
+    <img width="650"  alt="Qualitative Analysis" src="assets\samples.png" />
   </div>
 
 ---

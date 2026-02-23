@@ -58,7 +58,7 @@
 
 | Dataset | Description | Download |
 |---------|-------------|----------|
-| **CC2017-SE**    | Hierarchical Semantic Guidance. |  [🤗 HuggingFace]((https://huggingface.co/datasets/YanmHa/SemVideo)) |
+| **CC2017-SE**    | Hierarchical Semantic Guidance. |  [🤗 HuggingFace](https://huggingface.co/datasets/YanmHa/SemVideo) |
 
 
 </div>
